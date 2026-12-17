@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>經濟部標準檢驗局政風室｜廉政倫理互動測驗與法規諮詢平台</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Kahoot 風格按鈕動畫與立體陰影 */
+        .kahoot-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+        .kahoot-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.2);
+        }
+        .kahoot-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+        }
+        /* 聊天氣泡捲軸美化 */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 漸層背景 */
+        .bsmi-header-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- 頂部導覽列（依提供圖片樣式：左側純白底 BSMI 局徽 + 右側深藍漸層主標頭） -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch">
+            <!-- 左側獨立純白底標準檢驗局 BSMI 局徽區塊 -->
+            <div class="bg-white px-4 sm:px-6 py-2.5 flex items-center justify-center sm:justify-start shrink-0">
+                <img src="1151210_04_BSMI.png" alt="經濟部標準檢驗局 BSMI 局徽" class="h-14 sm:h-16 md:h-20 w-auto object-contain"
+                     onerror="if(!this.dataset.tried2){this.dataset.tried2='1';this.src='1151210_04_BSMI_2.png';}else{this.style.display='none';document.getElementById('bsmi-svg-fallback').classList.remove('hidden');}">
+                <!-- 內嵌高解析 BSMI SVG Logo（當外部 PNG 未置於同目錄時自動無縫顯示） -->
+                <svg id="bsmi-svg-fallback" class="hidden h-14 sm:h-16 md:h-20 w-auto" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BSMI 局徽">
+                    <path d="M12,60 C12,26 56,6 110,6 C164,6 208,26 208,60 C208,94 164,114 110,114 C56,114 12,94 12,60 Z M26,64 C26,88 64,102 110,102 C156,102 194,86 194,58 C194,30 156,14 110,14 C64,14 26,38 26,64 Z" fill="#009FE8" fill-rule="evenodd"/>
+                    <polygon points="18,62 116,12 116,62" fill="none" stroke="#009FE8" stroke-width="2.5"/>
+                    <line x1="18" y1="62" x2="116" y2="62" stroke="#009FE8" stroke-width="2.5"/>
+                    <text x="115" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="bold" fill="#26A69A" letter-spacing="1">BSMI</text>
+                    <text x="115" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="bold" fill="none" stroke="#009FE8" stroke-width="0.6" letter-spacing="1">BSMI</text>
+                </svg>
+            </div>
+
+            <!-- 右側深藍漸層標題與宣導專區連結橫幅 -->
+            <div class="flex-1 bsmi-header-gradient text-white px-4 sm:px-6 lg:px-8 py-3.5 my-0 sm:my-2.5 sm:mr-4 lg:mr-6 sm:rounded-r-xl flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold tracking-wider uppercase bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-md">政風室專業服務</span>
+                        <span class="text-xs sm:text-sm text-sky-100 font-medium">誠信安心・勇於任事・依法行政</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight mt-1">經濟部標準檢驗局｜廉政倫理互動學習與諮詢網</h1>
+                </div>
+
+                <!-- 外部參考專區連結 -->
+                <div class="flex items-center gap-2">
+                    <a href="https://milkgold0620.github.io/bsmi-integrity-2027_v6/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-white/25 transition">
+                        <i class="fa-solid fa-book-open-reader text-amber-300"></i>
+                        <span>標準局廉政宣導專區 (2027_v6)</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺與功能切換頁籤 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- 政風室溫馨叮嚀橫幅（融入標準檢驗局吉祥物娃娃視覺） -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 border border-sky-200 overflow-hidden shadow-inner p-1">
+                    <!-- 標準檢驗局放大鏡陽光娃去背圖片（優先載入 _3.png，維持原始比例絕不失真） -->
+                    <img src="BSMI放大鏡陽光娃01去背Gemini_Generated_Image_3.png" alt="經濟部標準檢驗局放大鏡陽光娃" class="max-w-full max-h-full w-auto h-auto object-contain"
+                         onerror="if(!this.dataset.tried2){this.dataset.tried2='1';this.src='BSMI放大鏡陽光娃01去背Gemini_Generated_Image_2.png';}else if(!this.dataset.tried1){this.dataset.tried1='1';this.src='BSMI放大鏡陽光娃01去背Gemini_Generated_Image.png';}else{this.style.display='none';document.getElementById('bsmi-magnifier-svg-fallback').classList.remove('hidden');}">
+                    <!-- 內嵌高解析 BSMI 放大鏡陽光娃 SVG（當外部 PNG 未置於同目錄時自動無縫顯示） -->
+                    <svg id="bsmi-magnifier-svg-fallback" class="hidden max-w-full max-h-full w-auto h-auto" viewBox="0 0 120 140" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BSMI 放大鏡陽光娃">
+                        <ellipse cx="60" cy="132" rx="34" ry="4" fill="#64748b" opacity="0.5"/>
+                        <!-- 褲子 -->
+                        <path d="M47,112 L59,112 L59,130 L47,130 Z" fill="#1b5e54" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M61,112 L73,112 L73,130 L61,130 Z" fill="#1b5e54" stroke="#1e293b" stroke-width="2"/>
+                        <!-- 手臂與身體 -->
+                        <path d="M78,94 Q92,98 96,105 Q92,107 79,102 Z" fill="#ffe0bd" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M42,82 L78,82 L82,114 L38,114 Z" fill="#d99a1e" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- 經濟部標誌 -->
+                        <circle cx="60" cy="99" r="10" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+                        <polygon points="52,99 66,99 62,95 69,99 62,103 66,99" fill="#1d4ed8"/>
+                        <!-- 頭部與耳朵 -->
+                        <ellipse cx="32" cy="60" rx="8" ry="12" fill="#ffe0bd" stroke="#1e293b" stroke-width="2.5"/>
+                        <ellipse cx="89" cy="60" rx="8" ry="12" fill="#ffe0bd" stroke="#1e293b" stroke-width="2.5"/>
+                        <circle cx="60" cy="56" r="28" fill="#ffe0bd" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- 臉頰腮紅 -->
+                        <ellipse cx="75" cy="66" rx="5" ry="3" fill="#fca5a5" opacity="0.6"/>
+                        <!-- 黃色頭髮 -->
+                        <path d="M24,48 Q38,20 65,24 Q84,26 89,44 Q72,38 56,42 Q40,46 24,48 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- BSMI 藍色帽子 -->
+                        <path d="M43,28 Q45,8 65,8 Q85,8 86,28 Z" fill="#2563eb" stroke="#1e293b" stroke-width="2.5"/>
+                        <ellipse cx="61" cy="27" rx="22" ry="4.5" fill="#1d4ed8" stroke="#1e293b" stroke-width="2"/>
+                        <text x="64" y="22" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#bae6fd" text-anchor="middle">BSMI</text>
+                        <!-- 眼睛、眉毛與微笑 -->
+                        <path d="M70,48 Q75,44 80,48" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="74" cy="56" r="3.5" fill="#1e293b"/>
+                        <path d="M58,64 Q64,71 70,64" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                        <!-- 放大鏡與閃光 -->
+                        <polygon points="18,62 21,70 28,73 21,76 18,84 15,76 8,73 15,70" fill="#facc15"/>
+                        <rect x="42" y="74" width="6" height="19" rx="2" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="45" cy="58" r="16" fill="#fef3c7" stroke="#facc15" stroke-width="4"/>
+                        <circle cx="45" cy="58" r="18" fill="none" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="47" cy="58" r="5" fill="#78350f"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">守護檢驗公信力，從日常廉政倫理做起！</h2>
+                        <span class="text-[11px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full">檢定合格有標示・廉潔誠信最安心</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                        本平台依據《公務員廉政倫理規範》、《經濟部所屬員工廉政倫理規範》及相關問答輯、〈民俗節慶政商聯誼互動補充要求〉與《破解圖利陷阱》建置。歡迎本局及各所屬分局同仁透過「Kahoot 趣味闖關」檢視法規熟稔度，或隨時使用「政風線上法規諮詢」獲得即時專業建議。
+                    </p>
+                </div>
+            </div>
+            <div class="flex gap-2 w-full md:w-auto shrink-0">
+                <button onclick="switchTab('kahoot')" id="tab-btn-kahoot" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-gamepad"></i> Kahoot 廉政挑戰賽
+                </button>
+                <button onclick="switchTab('consult')" id="tab-btn-consult" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <i class="fa-solid fa-comments"></i> 政風法規互動諮詢
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= 區塊 1：Kahoot 互動問答測驗區 ================= -->
+        <section id="section-kahoot" class="block">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- 左側/上方：測驗主舞台 -->
+                <div class="lg:col-span-8">
+                    <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                        
+                        <!-- 測驗頂部狀態列 -->
+                        <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-indigo-500 text-white text-xs font-black px-2.5 py-1 rounded-lg tracking-wide">KAHOOT! 實戰演練</span>
+                                <span id="quiz-progress-text" class="text-sm font-semibold text-slate-300">準備開始挑戰</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="flex items-center gap-1.5 bg-slate-800 px-3 py-1 rounded-xl border border-slate-700">
+                                    <i class="fa-solid fa-fire text-amber-400"></i>
+                                    <span class="text-xs text-slate-400">連勝：</span>
+                                    <span id="streak-count" class="text-sm font-extrabold text-amber-300">0</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 bg-slate-800 px-3 py-1 rounded-xl border border-slate-700">
+                                    <i class="fa-solid fa-trophy text-yellow-400"></i>
+                                    <span class="text-xs text-slate-400">積分：</span>
+                                    <span id="score-count" class="text-sm font-extrabold text-white">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 開始畫面 -->
+                        <div id="quiz-start-screen" class="p-8 sm:p-12 text-center">
+                            <div class="relative w-28 h-28 mx-auto mb-5">
+                                <div class="w-28 h-28 bg-gradient-to-b from-sky-50 to-indigo-100 rounded-3xl flex items-center justify-center shadow-md border-2 border-indigo-200 overflow-hidden p-1.5">
+                                    <img src="BSMI陽光娃Gemini_Generated_Image_lhnou8lhnou8lhno.png" alt="標準檢驗局陽光娃應援" class="w-full h-full object-contain"
+                                         onerror="this.onerror=null;this.parentElement.innerHTML='<i class=\'fa-solid fa-award text-4xl text-indigo-600\'></i>'">
+                                </div>
+                                <img src="1151210_04_BSMI.png" alt="BSMI 局徽" class="h-7 w-auto bg-white px-1.5 py-0.5 rounded-lg shadow border border-slate-200 absolute -bottom-2 -right-3 object-contain"
+                                     onerror="this.style.display='none'">
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">標準局同仁廉政倫理 Kahoot 隨堂考</h3>
+                            <p class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base mb-6 leading-relaxed">
+                                精選 <span class="font-bold text-indigo-600">5 道實務情境題（每題 20 分，滿分 100 分）</span>，依據法規與問答輯設計，涵蓋受贈財物（500元/3,000元/1萬元）、民俗節慶飲宴與摸彩、請託關說 3 日內登錄、演講鐘點費（5,000元）及「圖利與便民」界線等核心規定。
+                            </p>
+                            
+                            <!-- 單位選擇（增加所屬分局參與感） -->
+                            <div class="max-w-xs mx-auto mb-6 text-left">
+                                <label for="branch-select" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">請選擇所屬服務單位（計分榜標記用）</label>
+                                <select id="branch-select" class="w-full rounded-xl border-slate-300 bg-slate-50 text-slate-800 text-sm font-semibold p-3 border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                    <option value="總局各組室">標準檢驗局 總局各組室</option>
+                                    <option value="基隆分局">基隆分局</option>
+                                    <option value="新竹分局">新竹分局</option>
+                                    <option value="臺中分局">臺中分局</option>
+                                    <option value="臺南分局">臺南分局</option>
+                                    <option value="高雄分局">高雄分局</option>
+                                    <option value="花蓮分局">花蓮分局</option>
+                                </select>
+                            </div>
+
+                            <button onclick="startQuiz()" class="kahoot-btn bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg px-8 py-4 rounded-2xl inline-flex items-center gap-3">
+                                <span>立即開始挑戰</span>
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                        </div>
+
+                        <!-- 題目進行畫面 -->
+                        <div id="quiz-question-screen" class="hidden p-6 sm:p-8">
+                            <!-- 倒數計時條 -->
+                            <div class="mb-5">
+                                <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5">
+                                    <span id="question-category-badge" class="text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">受贈財物規範</span>
+                                    <span>剩餘時間：<span id="timer-text" class="text-rose-600 font-black text-sm">25</span> 秒</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                    <div id="timer-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-1000 ease-linear" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <!-- 題幹卡片 -->
+                            <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6 mb-6">
+                                <h4 id="question-text" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                    題目載入中...
+                                </h4>
+                            </div>
+
+                            <!-- 四色 Kahoot 選項按鈕網格 -->
+                            <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <!-- 選項由 JS 動態渲染 -->
+                            </div>
+
+                            <!-- 政風室法規解析回饋區（答題後顯示） -->
+                            <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border-2 transition-all">
+                                <div class="flex items-start gap-3.5">
+                                    <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white text-xl"></div>
+                                    <div class="flex-1">
+                                        <h5 id="feedback-title" class="font-black text-lg"></h5>
+                                        <p id="feedback-explanation" class="text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+                                        <div id="feedback-law-ref" class="mt-2.5 inline-block text-xs font-bold bg-white/80 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600"></div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-right">
+                                    <button onclick="nextQuestion()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-6 py-2.5 rounded-xl inline-flex items-center gap-2 transition">
+                                        <span id="next-btn-label">下一題</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 測驗結算畫面 -->
+                        <div id="quiz-result-screen" class="hidden p-8 sm:p-10 text-center">
+                            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100 text-amber-500 mb-4">
+                                <i class="fa-solid fa-crown text-4xl"></i>
+                            </div>
+                            <p id="result-branch-badge" class="text-xs font-bold text-indigo-600 bg-indigo-50 inline-block px-3 py-1 rounded-full mb-2"></p>
+                            <h3 class="text-2xl sm:text-3xl font-black text-slate-900">挑戰完成！您的廉政戰力結算</h3>
+                            
+                            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto my-6">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                    <div class="text-xs text-slate-500 font-bold">總得分（滿分100）</div>
+                                    <div id="final-score" class="text-2xl sm:text-3xl font-black text-indigo-600 mt-1">0</div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                    <div class="text-xs text-slate-500 font-bold">答對題數</div>
+                                    <div id="final-correct" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0/5</div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                                    <div class="text-xs text-slate-500 font-bold">最高連勝</div>
+                                    <div id="final-streak" class="text-2xl sm:text-3xl font-black text-amber-500 mt-1">0</div>
+                                </div>
+                            </div>
+
+                            <div id="result-comment" class="bg-sky-50 border border-sky-200 text-sky-900 rounded-2xl p-4 max-w-xl mx-auto text-sm font-medium mb-6"></div>
+
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button onclick="startQuiz()" class="kahoot-btn bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-rotate-right"></i> 再次挑戰
+                                </button>
+                                <button onclick="copyQuizResult()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 transition">
+                                    <i class="fa-regular fa-copy"></i> 複製成績分享
+                                </button>
+                                <button onclick="switchTab('consult')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 transition">
+                                    <i class="fa-solid fa-comments"></i> 前往法規諮詢
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 右側/下方：法規速查卡與教育訓練題庫匯出 -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- 廉政倫理黃金數字速記卡 -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="font-black text-slate-900 text-base flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-key text-amber-500"></i> 廉政倫理「黃金標準」速記
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+                                <div class="font-bold text-rose-800 flex justify-between">
+                                    <span>有利害關係者餽贈（偶發）</span>
+                                    <span class="bg-rose-600 text-white text-xs px-2 py-0.5 rounded-md">500元以下</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">單次市價500元以下；若對機關內多數人餽贈，市價總額在 <strong>1,000元</strong> 以下，且無影響特定權利義務之虞。</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                                <div class="font-bold text-amber-800 flex justify-between">
+                                    <span>正常社交禮俗標準</span>
+                                    <span class="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-md">3,000元 / 1萬元</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">一般社交往來市價不超過 <strong>3,000元</strong>；同一年度來自同一來源受贈財物以 <strong>1萬元</strong> 為限。</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                                <div class="font-bold text-sky-800 flex justify-between">
+                                    <span>演講／研習／評審鐘點費</span>
+                                    <span class="bg-sky-600 text-white text-xs px-2 py-0.5 rounded-md">5,000元 / 小時</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">支領鐘點費每小時不得逾 <strong>5,000元</strong>；另有支領稿費者，每千字不得超過 <strong>2,000元</strong>。</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                                <div class="font-bold text-emerald-800 flex justify-between">
+                                    <span>知會／登錄時效</span>
+                                    <span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded-md">3日內簽報知會</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">退還或拒受受贈財物、遇請託關說，應於 <strong>3日內</strong> 簽報長官並知會政風室登錄。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 題庫匯出工具（方便各單位辦理 Kahoot 實體競賽使用） -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-sm">
+                        <h4 class="font-bold text-base flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-file-export text-sky-400"></i> 辦理實體 Kahoot 競賽？
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            政風室已整理精選 5 題情境題目（每題 20 分，總分 100 分）、選項與法規解析文字，可一鍵複製貼上至 Kahoot 後台匯入使用。
+                        </p>
+                        <button onclick="copyAllQuestions()" class="w-full py-2.5 px-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-clipboard-list"></i> 複製全部 Kahoot 題庫文字
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 區塊 2：政風法規互動諮詢區 ================= -->
+        <section id="section-consult" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- 左側：互動諮詢聊天視窗 -->
+                <div class="lg:col-span-8">
+                    <div class="bg-white rounded-3xl shadow-md border border-slate-200 flex flex-col h-[640px] overflow-hidden">
+                        
+                        <!-- 諮詢視窗標頭 -->
+                        <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="relative shrink-0">
+                                    <div class="w-11 h-11 rounded-full bg-white border-2 border-emerald-400 flex items-center justify-center overflow-hidden shadow p-0.5">
+                                        <img src="BSMI陽光娃Gemini_Generated_Image_lhnou8lhnou8lhno.png" alt="標準檢驗局政風諮詢陽光娃" class="w-full h-full object-contain"
+                                             onerror="this.onerror=null;this.src='BSMI放大鏡陽光娃01去背Gemini_Generated_Image.png';">
+                                    </div>
+                                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm sm:text-base">標準檢驗局政風室｜廉政法規智能諮詢助手</h3>
+                                    <p class="text-xs text-slate-400">依據《經濟部所屬員工廉政倫理規範》及相關補充說明提供即時指引</p>
+                                </div>
+                            </div>
+                            <button onclick="resetChat()" title="清除對話紀錄" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                                <i class="fa-solid fa-trash-can mr-1"></i>重置對話
+                            </button>
+                        </div>
+
+                        <!-- AI 警語提示列（置頂醒目提醒） -->
+                        <div class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 flex items-center gap-2.5 text-xs text-amber-900">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 shrink-0 text-sm"></i>
+                            <span><strong>提示警語：</strong>AI 生成回覆僅供法規參考，可能會有理解誤差或誤會，<strong>具體個案請務必詢洽本局或各所屬分局政風單位</strong>（專線 02-2343-1756），謝謝！</span>
+                        </div>
+
+                        <!-- 對話訊息顯示區 -->
+                        <div id="chat-messages" class="flex-1 p-5 sm:p-6 overflow-y-auto space-y-4 chat-scroll bg-slate-50/60">
+                            <!-- 初始歡迎訊息 -->
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                    <i class="fa-solid fa-scale-balanced text-sm"></i>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-2xl text-sm text-slate-700 leading-relaxed">
+                                    <p class="font-bold text-slate-900 mb-1">同仁您好！歡迎使用標準檢驗局政風室線上諮詢服務。</p>
+                                    <p>執行商品檢驗、度量衡檢定、採購履約或日常業務時，若遇有<span class="font-semibold text-indigo-700">廠商贈禮、民俗節慶聯誼與摸彩、請託關說、演講評審邀約</span>或<span class="font-semibold text-indigo-700">圖利與便民界線</span>疑義，請直接輸入您的情境，或點選下方常見情境提問，我將為您分析適用條文與標準處置程序（SOP）。</p>
+                                    <p class="mt-2 text-xs text-amber-800 bg-amber-50/80 px-2.5 py-1.5 rounded-lg border border-amber-200/80">
+                                        ⚠️ 提示警語：AI 生成可能會有誤會，個案請詢洽各政風單位，謝謝！
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 快速情境提問膠囊列 -->
+                        <div class="px-5 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto">
+                            <span class="text-xs font-bold text-slate-400 shrink-0">常見情境：</span>
+                            <button onclick="sendQuickQuestion('受檢廠商於農曆春節前夕寄送市價1,200元的禮盒到辦公室，該如何處理？')" class="shrink-0 text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium px-3 py-1.5 rounded-full border border-slate-200 transition">
+                                🎁 廠商寄送1,200元禮盒
+                            </button>
+                            <button onclick="sendQuickQuestion('受邀參加往來廠商舉辦的年終尾牙餐會，現場還有摸彩活動，可以參加或領獎嗎？')" class="shrink-0 text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium px-3 py-1.5 rounded-full border border-slate-200 transition">
+                                🍽️ 廠商尾牙邀約與摸彩
+                            </button>
+                            <button onclick="sendQuickQuestion('民意代表來電關心某件商品驗證進度，算請託關說嗎？該怎麼自保？')" class="shrink-0 text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium px-3 py-1.5 rounded-full border border-slate-200 transition">
+                                📞 民代來電關心檢驗進度
+                            </button>
+                            <button onclick="sendQuickQuestion('採購或檢驗業務中，「便民」與「圖利」到底怎麼區分？長官口頭指示放寬標準怎麼辦？')" class="shrink-0 text-xs bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium px-3 py-1.5 rounded-full border border-slate-200 transition">
+                                ⚖️ 圖利與便民區辨・違法指示
+                            </button>
+                        </div>
+
+                        <!-- 輸入框表單 -->
+                        <form onsubmit="handleChatSubmit(event)" class="p-4 bg-white border-t border-slate-200 flex gap-2.5">
+                            <input type="text" id="chat-input" placeholder="請描述您遇到的業務情境（例如：廠商送咖啡、婚宴喜帖、現場查驗遇招待、採購利益迴避...）" 
+                                   class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" required>
+                            <button type="submit" id="chat-send-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-3 rounded-xl inline-flex items-center gap-2 transition shrink-0 shadow-sm">
+                                <span>送出諮詢</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 右側：處置 SOP 檢核表與諮詢專線 -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- 三步驟自保 SOP -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="font-black text-slate-900 text-base flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-list-check text-indigo-600"></i> 廉政倫理事件「三步驟」自保 SOP
+                        </h4>
+                        <ol class="relative border-l-2 border-indigo-200 ml-3 space-y-5 text-sm">
+                            <li class="pl-5 relative">
+                                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center absolute -left-[13px] top-0">1</span>
+                                <h5 class="font-bold text-slate-900">婉拒退還（第一時間）</h5>
+                                <p class="text-xs text-slate-600 mt-1">遇有職務有利害關係者餽贈財物或邀宴，原則應當場婉拒或退還；無法退還時，應於受贈之日起 <strong>3日內</strong> 交政風室處理。</p>
+                            </li>
+                            <li class="pl-5 relative">
+                                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center absolute -left-[13px] top-0">2</span>
+                                <h5 class="font-bold text-slate-900">填表簽報（3日內完成）</h5>
+                                <p class="text-xs text-slate-600 mt-1">填具《經濟部員工廉政倫理規範簽報知會（登錄）表》，陳報單位主管核章後送政風室登錄建檔。</p>
+                            </li>
+                            <li class="pl-5 relative">
+                                <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center absolute -left-[13px] top-0">3</span>
+                                <h5 class="font-bold text-slate-900">建檔留存・安心任事</h5>
+                                <p class="text-xs text-slate-600 mt-1">完成知會登錄即具「透明化保護傘」效力，足堪廉能表率者政風室亦可簽報敘獎鼓勵！</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- 標準局及各分局政風室服務窗口 -->
+                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl p-6 shadow-sm">
+                        <h4 class="font-bold text-base flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-phone-volume text-amber-400"></i> 政風室專業諮詢與受理窗口
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            依《經濟部所屬員工廉政倫理規範》第18點，政風機構指派專人提供個案說明與諮詢服務，諮詢過程絕對保密：
+                        </p>
+                        <ul class="space-y-2.5 text-xs text-slate-200">
+                            <li class="flex items-center justify-between bg-white/10 px-3 py-2 rounded-xl">
+                                <span><i class="fa-solid fa-building mr-1.5 text-sky-300"></i>標準檢驗局政風室專線</span>
+                                <span class="font-mono font-bold text-amber-300">(02) 2343-1756</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white/10 px-3 py-2 rounded-xl">
+                                <span class="inline-flex items-center gap-1.5"><img src="BSMI放大鏡陽光娃01去背Gemini_Generated_Image.png" alt="BSMI放大鏡陽光娃" class="w-5 h-5 object-contain shrink-0">廉政檢舉專線</span>
+                                <span class="font-mono font-bold text-amber-300">0800-286-586</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-white/10 px-3 py-2 rounded-xl">
+                                <span><i class="fa-solid fa-globe mr-1.5 text-sky-300"></i>標準局廉政宣導專區</span>
+                                <a href="https://milkgold0620.github.io/bsmi-integrity-2027_v6/" target="_blank" rel="noopener noreferrer" class="underline text-sky-300 hover:text-white font-semibold">點擊開啟</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 全頁底部頁尾與強制警語宣告 -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2">
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-info text-indigo-600 text-base shrink-0"></i>
+                <span><strong>【重要提示警語】</strong>本網站法規諮詢互動功能由 AI 輔助生成，<strong>AI 生成可能會有誤會，具體個案請務必詢洽經濟部標準檢驗局或各所屬分局政風單位</strong>，謝謝！</span>
+            </div>
+            <div class="shrink-0 font-semibold text-slate-500 flex items-center gap-2">
+                <img src="1151210_01.png" alt="經濟部部徽" class="h-5 w-auto object-contain" onerror="this.style.display='none'">
+                <img src="1151210_04_BSMI.png" alt="BSMI 局徽" class="h-5 w-auto object-contain" onerror="this.style.display='none'">
+                <span>經濟部標準檢驗局政風室｜誠信安心・勇於任事・依法行政</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 自訂提示訊息 Toast（取代 alert） -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-bold">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message">操作成功</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 頁籤切換與通用提示功能
+        // ==========================================
+        function switchTab(tabName) {
+            const kahootSection = document.getElementById('section-kahoot');
+            const consultSection = document.getElementById('section-consult');
+            const btnKahoot = document.getElementById('tab-btn-kahoot');
+            const btnConsult = document.getElementById('tab-btn-consult');
+
+            if (tabName === 'kahoot') {
+                kahootSection.classList.remove('hidden');
+                consultSection.classList.add('hidden');
+                btnKahoot.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-200';
+                btnConsult.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+            } else {
+                kahootSection.classList.add('hidden');
+                consultSection.classList.remove('hidden');
+                btnConsult.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-200';
+                btnKahoot.className = 'flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // ==========================================
+        // 2. Kahoot 廉政倫理精選 5 題實例情境題庫（每題 20 分，總分 100 分）
+        // ==========================================
+        const quizQuestions = [
+            {
+                category: "情境一：受贈財物與配偶收受推定",
+                points: 20,
+                question: "【情境題】農曆春節前夕，受本局商品驗證登錄管理之某家電廠商業務，順道來訪並留下一盒市價約 1,200 元的禮盒（或改寄送給承辦同仁之配偶收受）。承辦同仁該如何處置最符合規範？",
+                options: [
+                    "▲ 禮盒市價未超過正常社交禮俗 3,000 元，或由配偶代收即不受規範拘束，可直接收下",
+                    "◆ 應予拒絕退還；以配偶名義收受亦推定為本人受贈。因廠商已離去無法當場退還，應於受贈之日起 3 日內交政風機構處理並簽報知會",
+                    "● 只要不放進自己包包，放在公共茶水間給科室同仁分享就不算受贈",
+                    "■ 自行轉贈給弱勢團體並拍照留存即可，無須向長官或政風室報告"
+                ],
+                answer: 1,
+                explanation: "受檢驗管理廠商屬「與職務有利害關係者」，原則應拒絕餽贈（僅偶發且無影響特定權利義務之虞，市價 500 元以下始得例外受贈）；且以配偶、直系血親、同財共居家屬名義收受者，推定為員工之受贈財物。依《經濟部所屬員工廉政倫理規範》第 5 點及第 6 點，無法退還時，應於受贈之日起「3 日內」送交政風機構處理，並簽報首長或其授權者及知會政風機構。",
+                lawRef: "經濟部所屬員工廉政倫理規範 第4點、第5點、第6點"
+            },
+            {
+                category: "情境二：民俗節慶飲宴與摸彩",
+                points: 20,
+                question: "【情境題】承攬機關業務之廠商舉辦年終尾牙民俗節慶活動，符合「公開舉辦且邀請一般人參加」並經同仁事前簽報核准、知會政風室後出席。若活動中廠商安排「摸彩或抽獎」，同仁應如何處理？",
+                options: [
+                    "▲ 既已核准出席，抽中大獎（如智慧型手機）屬於個人好運，可安心帶回家",
+                    "◆ 原則上「不宜參加」摸彩；若純為增進氣氛參與而抽中禮品，宜委婉拒領或現場將原物捐回",
+                    "● 只要抽中的獎品市價不超過 3,000 元即可收受，超過再繳交政風室",
+                    "■ 可以收下獎品，但必須在 3 日內請廠商開立統一發票證明價值"
+                ],
+                answer: 1,
+                explanation: "依據《經濟部所屬員工「民俗節慶政商聯誼互動」補充要求》第 3 點第 2 款第 2 目明定：遇廠商於活動中安排有「摸彩」或「抽獎」時，原則上均「不宜參加」；若純為增進聯誼氣氛而參與摸彩或抽獎，亦宜委婉拒領抽得之禮品或現場將原物捐回。且活動結束後若邀請續攤飲宴娛樂，一律不得參加。",
+                lawRef: "經濟部所屬員工「民俗節慶政商聯誼互動」補充要求 第3點"
+            },
+            {
+                category: "情境三：請託關說登錄保護",
+                points: 20,
+                question: "【情境題】某進口商因一批貨物急需通關上市，透過民意代表助理致電承辦同仁，希望「通融先行放行或從寬認定標示瑕疵」。同仁除依法婉拒外，應於幾日內完成簽報與知會登錄？",
+                options: [
+                    "▲ 3 日內簽報首長或其授權者並知會政風機構登錄",
+                    "◆ 7 日內以電子郵件通知政風室備查即可",
+                    "● 10 日內等案件正式核定後再一併補登錄",
+                    "■ 只要承辦人沒有答應放水，就完全不需要簽報或登錄"
+                ],
+                answer: 0,
+                explanation: "依《經濟部所屬員工廉政倫理規範》第 12 點規定，員工遇請託關說事件，應於「3 日內」簽報首長或其授權者及知會政風機構（並填具《員工廉政倫理規範簽報知會（登錄）表》）。落實登錄制度是保護承辦同仁免受不當外力干擾、證明依法行政的最佳護身符！",
+                lawRef: "經濟部所屬員工廉政倫理規範 第12點、第13點"
+            },
+            {
+                category: "情境四：外部演講與鐘點費上限",
+                points: 20,
+                question: "【情境題】本局同仁受某與職務有利害關係之民間試驗室邀請，擔任「國家標準與檢測實務」研習課程講師 2 小時。除須依規定事先簽報核准及知會政風機構登錄外，支領鐘點費每小時上限為多少元？",
+                options: [
+                    "▲ 每小時不得逾新臺幣 2,000 元",
+                    "◆ 每小時不得逾新臺幣 3,000 元",
+                    "● 每小時不得逾新臺幣 5,000 元（另有支領稿費者每千字不得逾 2,000 元）",
+                    "■ 民間單位不受公部門鐘點費標準限制，可依對方預算全額支領"
+                ],
+                answer: 2,
+                explanation: "依《經濟部所屬員工廉政倫理規範》第 15 點規定，本部所屬員工出席演講、座談、研習及評審（選）等活動，支領鐘點費每小時不得逾「新臺幣 5,000 元」；另有支領稿費者，每千字不得超過「新臺幣 2,000 元」。除公務機關（構）外，如屬與其職務有利害關係者籌辦或邀請，應先簽報首長或其授權者核准及知會政風機構登錄後始得前往。",
+                lawRef: "經濟部所屬員工廉政倫理規範 第15點、問答輯第18題"
+            },
+            {
+                category: "情境五：圖利與便民區辨・違法指示",
+                points: 20,
+                question: "【情境題】依據《破解圖利陷阱》教材說明，關於「圖利」與「便民」的區辨及面對長官不當指示之處置，下列敘述何者「正確」？",
+                options: [
+                    "▲ 只要公務員自己沒有收受任何紅包或回扣，違法讓廠商省下罰鍰或規費就不構成圖利罪",
+                    "◆ 區辨圖利與便民的核心在於「是否明知故意違背法令」；若長官口頭指示違法放水，應依公務人員保障法第17條負報告義務並可請求書面下達，切勿盲從",
+                    "● 稽查人員因一時疏忽過失遺失舉發單導致廠商未受罰，也會成立貪污治罪條例圖利罪",
+                    "■ 只要長官以書面下達明顯違反刑事法律的命令，基層同仁仍須絕對服從並免責"
+                ],
+                answer: 1,
+                explanation: "依據《破解圖利陷阱》總論及建管篇解析：「圖利罪」須具備「公務人員、明知故意、違反法令、獲得好處」四要件（不處罰過失犯，亦不以公務員自己拿錢為必要，讓廠商免除債務或罰鍰即屬不法利益）；在法律範圍內給予民眾方便才是「便民」。遇長官違法指示時，依《公務人員保障法》第 17 條應負報告義務，長官非以書面下達者得請求書面為之（拒絕視為撤回），且命令違反刑事法律者，公務員無服從義務！",
+                lawRef: "貪污治罪條例第6條第1項第4款、公務人員保障法第17條"
+            }
+        ];
+
+        // Kahoot 四色樣式設定
+        const optionStyles = [
+            { bg: "bg-rose-600 hover:bg-rose-500", text: "text-white" },
+            { bg: "bg-sky-600 hover:bg-sky-500", text: "text-white" },
+            { bg: "bg-amber-500 hover:bg-amber-400", text: "text-slate-950" },
+            { bg: "bg-emerald-600 hover:bg-emerald-500", text: "text-white" }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let correctCount = 0;
+        let timerInterval = null;
+        let timeLeft = 25;
+        let hasAnswered = false;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            correctCount = 0;
+
+            document.getElementById('score-count').textContent = '0';
+            document.getElementById('streak-count').textContent = '0';
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-question-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            hasAnswered = false;
+            clearInterval(timerInterval);
+            timeLeft = 25;
+
+            const q = quizQuestions[currentQuestionIndex];
+            document.getElementById('quiz-progress-text').textContent = `第 ${currentQuestionIndex + 1} 題 ／ 共 ${quizQuestions.length} 題`;
+            document.getElementById('question-category-badge').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            // 重置計時條
+            const timerText = document.getElementById('timer-text');
+            const timerBar = document.getElementById('timer-bar');
+            timerText.textContent = timeLeft;
+            timerBar.style.transition = 'none';
+            timerBar.style.width = '100%';
+            timerBar.className = 'bg-indigo-600 h-2.5 rounded-full';
+
+            setTimeout(() => {
+                timerBar.style.transition = 'width 1s linear';
+            }, 50);
+
+            // 渲染四色選項
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            q.options.forEach((optText, idx) => {
+                const style = optionStyles[idx];
+                const btn = document.createElement('button');
+                btn.className = `kahoot-btn ${style.bg} ${style.text} font-extrabold text-left p-4 sm:p-5 rounded-2xl text-sm sm:text-base flex items-center justify-between gap-3`;
+                btn.innerHTML = `<span>${optText}</span><i class="fa-solid fa-circle-question opacity-40 text-lg"></i>`;
+                btn.onclick = () => selectAnswer(idx);
+                grid.appendChild(btn);
+            });
+
+            // 啟動倒數
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerText.textContent = timeLeft;
+                timerBar.style.width = `${(timeLeft / 25) * 100}%`;
+
+                if (timeLeft <= 8) {
+                    timerBar.className = 'bg-rose-500 h-2.5 rounded-full transition-all duration-1000 ease-linear';
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIdx === q.answer;
+            const buttons = document.getElementById('options-grid').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.add('ring-4', 'ring-emerald-400', 'scale-[1.01]');
+                    btn.querySelector('i').className = 'fa-solid fa-circle-check text-xl opacity-100';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.add('opacity-50', 'ring-4', 'ring-slate-900');
+                    btn.querySelector('i').className = 'fa-solid fa-circle-xmark text-xl opacity-100';
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            });
+
+            if (isCorrect) {
+                correctCount++;
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+                // 依據各題配分累加（5題，每題 20 分，合計滿分 100 分）
+                const earned = q.points;
+                score += earned;
+
+                document.getElementById('score-count').textContent = score;
+                document.getElementById('streak-count').textContent = streak;
+                showFeedback(true, `答對了！獲得 +${earned} 分（目前總分 ${score} 分）`, q.explanation, q.lawRef);
+            } else {
+                streak = 0;
+                document.getElementById('streak-count').textContent = '0';
+                showFeedback(false, '答錯囉！（本題 0 分）沒關係，一起看看法規重點', q.explanation, q.lawRef);
+            }
+        }
+
+        function handleTimeOut() {
+            if (hasAnswered) return;
+            hasAnswered = true;
+            streak = 0;
+            document.getElementById('streak-count').textContent = '0';
+
+            const q = quizQuestions[currentQuestionIndex];
+            const buttons = document.getElementById('options-grid').querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.add('ring-4', 'ring-emerald-400');
+                    btn.querySelector('i').className = 'fa-solid fa-circle-check text-xl opacity-100';
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            });
+
+            showFeedback(false, '時間到！正確答案已標示於上方', q.explanation, q.lawRef);
+        }
+
+        function showFeedback(isCorrect, title, explanation, lawRef) {
+            const box = document.getElementById('feedback-box');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const expEl = document.getElementById('feedback-explanation');
+            const refEl = document.getElementById('feedback-law-ref');
+            const nextLabel = document.getElementById('next-btn-label');
+
+            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+            if (isCorrect) {
+                box.classList.add('bg-emerald-50', 'border-emerald-300');
+                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white text-xl bg-emerald-600';
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                titleEl.className = 'font-black text-lg text-emerald-900';
+            } else {
+                box.classList.add('bg-rose-50', 'border-rose-300');
+                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white text-xl bg-rose-600';
+                icon.innerHTML = '<i class="fa-solid fa-exclamation"></i>';
+                titleEl.className = 'font-black text-lg text-rose-900';
+            }
+
+            titleEl.textContent = title;
+            expEl.textContent = explanation;
+            refEl.innerHTML = `<i class="fa-solid fa-book-bookmark mr-1 text-indigo-600"></i>法規依據：${lawRef}`;
+            nextLabel.textContent = (currentQuestionIndex === quizQuestions.length - 1) ? '查看結算成績' : '下一題';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            document.getElementById('quiz-question-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            document.getElementById('quiz-progress-text').textContent = '挑戰完成';
+
+            const branch = document.getElementById('branch-select').value;
+            document.getElementById('result-branch-badge').textContent = `經濟部標準檢驗局｜${branch}`;
+            document.getElementById('final-score').textContent = `${score} 分`;
+            document.getElementById('final-correct').textContent = `${correctCount} / ${quizQuestions.length}`;
+            document.getElementById('final-streak').textContent = maxStreak;
+
+            const commentEl = document.getElementById('result-comment');
+            if (score === 100) {
+                commentEl.innerHTML = '🏆 <strong>滿分 100 分！廉政標竿達人！</strong>您對《經濟部員工廉政倫理規範》瞭若指掌，是標準局誠信安心、依法行政的最佳典範！';
+            } else if (score >= 80) {
+                commentEl.innerHTML = '🌟 <strong>80 分以上・表現優異！</strong>您已具備扎實的廉政倫理認知，遇有特殊個案時，歡迎隨時利用「政風法規互動諮詢」雙重確認。';
+            } else {
+                commentEl.innerHTML = '💡 <strong>持續精進！</strong>實務情境細節多，建議可點選上方「政風法規互動諮詢」複習關鍵數字（500元／3,000元／3日內登錄）後再挑戰滿分！';
+            }
+        }
+
+        // 複製文字通用函式 (遵守 document.execCommand('copy') 規範)
+        function fallbackCopyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyQuizResult() {
+            const branch = document.getElementById('branch-select').value;
+            const text = `【經濟部標準檢驗局｜廉政倫理 Kahoot 挑戰成績】\n單位：${branch}\n總得分：${score} 分（滿分 100 分）\n答對題數：${correctCount}/${quizQuestions.length} 題（最高連勝 ${maxStreak} 題）\n誠信安心・勇於任事・依法行政！`;
+            fallbackCopyText(text, '成績已複製到剪貼簿！');
+        }
+
+        function copyAllQuestions() {
+            let output = "【經濟部標準檢驗局政風室｜廉政倫理 Kahoot 實例情境題庫（共5題，每題20分，總分100分）】\n\n";
+            quizQuestions.forEach((q, i) => {
+                output += `Q${i + 1}. [${q.category}]（${q.points}分）\n${q.question}\n`;
+                q.options.forEach((opt, oIdx) => {
+                    const mark = oIdx === q.answer ? " (正解)" : "";
+                    output += `   ${opt}${mark}\n`;
+                });
+                output += `   ※政風室解析：${q.explanation}（${q.lawRef}）\n\n`;
+            });
+            fallbackCopyText(output, '完整 5 題 Kahoot 情境題庫與解析已複製！');
+        }
+
+        // ==========================================
+        // 3. 政風法規互動諮詢系統（本地專業規則庫 + Gemini API 雙軌支援）
+        // ==========================================
+        const chatMessagesEl = document.getElementById('chat-messages');
+
+        // 內建標準局政風室專業法規知識庫（依據來源 PDF 檔案精準編寫）
+        const localKnowledgeRules = [
+            {
+                keywords: ["禮", "烏魚子", "月餅", "水果", "咖啡", "伴手禮", "禮物", "紅包", "禮券", "500", "3000", "餽贈", "送禮", "配偶", "花禮"],
+                title: "受贈財物與節慶餽贈處置指引",
+                law: "《經濟部所屬員工廉政倫理規範》第4點至第6點及《公務員廉政倫理規範》問答輯",
+                analysis: "1. <strong>先判斷「職務利害關係」</strong>：凡與本局或所屬分局有業務往來（如報驗、檢驗、檢定、驗證登錄）、指揮監督、費用補（獎）助，或正在尋求、進行、已訂立承攬買賣契約之廠商，均屬「與職務有利害關係者」。<br>2. <strong>原則拒絕、例外嚴格</strong>：原則應予拒絕或退還。僅在「偶發」且「無影響特定權利義務之虞」時，單次市價 <strong>500元以下</strong>（對機關內多數人餽贈總額 <strong>1,000元以下</strong>）始得例外受贈。另以配偶、直系血親、同財共居家屬名義收受者，推定為員工本人之受贈財物。<br>3. <strong>超額處置 SOP</strong>：若禮盒市價超過500元（如1,200元禮盒），請當場退還；無法退還時，請於受贈之日起 <strong>3日內</strong> 送交政風機構處理，並填具《員工廉政倫理規範簽報知會（登錄）表》陳報首長（或其授權者）及知會政風機構。"
+            },
+            {
+                keywords: ["吃飯", "飲宴", "餐敘", "尾牙", "春酒", "應酬", "高爾夫", "喜宴", "婚宴", "餐會", "摸彩", "抽獎", "民俗節慶"],
+                title: "飲宴應酬與民俗節慶政商聯誼互動指引",
+                law: "《經濟部所屬員工廉政倫理規範》第7點、第10點及《民俗節慶政商聯誼互動補充要求》",
+                analysis: "1. <strong>職務有利害關係者之邀宴</strong>：原則「不得參加」。僅限「公務禮儀確有必要」、「民俗節慶公開舉辦之活動且邀請一般人參加」、「長官對屬員獎勵慰勞」或「婚喪喜慶未逾正常社交禮俗標準（3,000元）」等4種例外情形。<br>2. <strong>事前核准程序</strong>：如屬公務禮儀或公開民俗節慶活動，應<strong>先簽報首長或其授權者核准並知會政風機構</strong>後始得參加。<br>3. <strong>民俗節慶「摸彩」與「續攤」規定</strong>：依〈民俗節慶政商聯誼互動補充要求〉，廠商活動中安排「摸彩」或「抽獎」時，原則上均「不宜參加」（若純為增進氣氛參與而抽中禮品，宜委婉拒領或現場將原物捐回）；活動結束後若邀請續攤飲宴娛樂，一律「不得參加」。"
+            },
+            {
+                keywords: ["關說", "請託", "民代", "議員", "立委", "關心", "加快", "放水", "通融", "施壓"],
+                title: "遇有請託關說之處置與登錄保護",
+                law: "《經濟部所屬員工廉政倫理規範》第2點第8款、第12點、第13點",
+                analysis: "1. <strong>何謂請託關說</strong>：凡其內容涉及本局或所屬分局業務具體事項之決定、執行或不執行，且因該事項之決定、執行或不執行致有違法或不當而影響特定權利義務之虞者（如要求插隊趕件、放寬檢驗不合格判定），即屬請託關說。<br>2. <strong>標準處置步驟</strong>：同仁應秉持依法行政原則婉拒不當要求，並於 <strong>3日內</strong> 填具《經濟部員工廉政倫理規範簽報知會（登錄）表》，送請直屬單位主管核章及知會政風機構，再陳請首長或其授權者核閱後影送政風機構登錄建檔。<br>3. <strong>保護傘與敘獎</strong>：完成登錄即建立透明化保護機制；拒受請託關說足堪廉能表率者，依規範第20點亦得研議敘獎。"
+            },
+            {
+                keywords: ["演講", "講師", "評審", "評選", "鐘點費", "稿費", "研習", "兼職", "兼課", "出席費", "主持人"],
+                title: "出席演講、座談、研習、評審及支領鐘點費規範",
+                law: "《經濟部所屬員工廉政倫理規範》第15點及《公務員廉政倫理規範》問答輯第18、24題",
+                analysis: "1. <strong>鐘點費與稿費上限</strong>：出席公部門以外（私部門）舉辦之演講、座談、研習及評審（選）等活動，支領鐘點費 <strong>每小時不得逾新臺幣 5,000 元</strong>；另有支領稿費者，<strong>每千字不得超過新臺幣 2,000 元</strong>（若以出席費、會議主持人費等不同名目支領，亦應比照該標準辦理）。<br>2. <strong>利害關係核准程序</strong>：除公務機關（構）外，如屬與其職務有利害關係者籌辦或邀請，<strong>應先簽報首長或其授權者核准及知會政風機構登錄後始得前往</strong>。<br>3. <strong>國外研討會提醒</strong>：受邀參加國外研討會，因公務需要得循程序簽准出席並依規定申請差旅費，不宜接受廠商招待機票與住宿。"
+            },
+            {
+                keywords: ["圖利", "便民", "違法", "指示", "長官", "迴避", "借款", "保證人", "採購", "檢驗"],
+                title: "圖利與便民區辨・依法行政自我保護指引",
+                law: "《貪污治罪條例》第6條第1項第4款、《公務人員保障法》第17條及《破解圖利陷阱》",
+                analysis: "1. <strong>圖利與便民 16 字訣</strong>：圖利罪須同時具備「<strong>公務人員、明知故意、違反法令、獲得好處</strong>」四要件（不處罰過失犯）。在法令許可範圍內給予民眾方便是「便民」；若明知違背法令而讓廠商獲得不法利益（即使自己沒拿半毛錢，如讓廠商免繳違約金或規費），即可能成立圖利罪。<br>2. <strong>利益迴避義務</strong>：承辦採購或檢驗案件涉及本人、配偶、三親等以內血親或姻親等利害關係時，應依法自行迴避。<br>3. <strong>面對長官不當指示（公務人員保障法第17條）</strong>：認為長官命令違法者應負報告義務；長官非以書面下達者，得請求其以書面為之（拒絕時視為撤回）。若命令有違反刑事法律者，公務員無服從之義務，並應向政風單位反應。"
+            }
+        ];
+
+        function appendMessage(sender, htmlContent) {
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-3';
+                wrapper.innerHTML = `
+                    <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-xl text-sm leading-relaxed">
+                        ${escapeHtml(htmlContent)}
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+                        同仁
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-3';
+                wrapper.innerHTML = `
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-scale-balanced text-sm"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-2xl text-sm text-slate-700 leading-relaxed">
+                        ${htmlContent}
+                        <div class="mt-3 pt-2.5 border-t border-amber-200/80 bg-amber-50/70 px-3 py-2 rounded-xl text-xs text-amber-900 flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
+                            <span><strong>提示警語：</strong>AI 生成可能會有誤會，個案請詢洽本局或各所屬分局政風單位（專線 02-2343-1756），謝謝！</span>
+                        </div>
+                    </div>
+                `;
+            }
+            chatMessagesEl.appendChild(wrapper);
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function sendQuickQuestion(questionText) {
+            document.getElementById('chat-input').value = questionText;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        async function handleChatSubmit(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('chat-input');
+            const sendBtn = document.getElementById('chat-send-btn');
+            const userQuery = inputEl.value.trim();
+            if (!userQuery) return;
+
+            appendMessage('user', userQuery);
+            inputEl.value = '';
+            sendBtn.disabled = true;
+
+            // 顯示思考中動畫
+            const loadingId = 'loading-' + Date.now();
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = loadingId;
+            loadingDiv.className = 'flex items-start gap-3';
+            loadingDiv.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-scale-balanced text-sm"></i>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-4 py-3 shadow-sm text-sm text-slate-500 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-notch fa-spin text-indigo-600"></i>
+                    <span>政風室法規資料庫檢索分析中...</span>
+                </div>
+            `;
+            chatMessagesEl.appendChild(loadingDiv);
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+
+            try {
+                // 優先嘗試呼叫 Gemini API 進行精準情境分析（附帶指數退避重試）
+                const replyHtml = await queryGeminiEthicsAdvisor(userQuery);
+                document.getElementById(loadingId)?.remove();
+                appendMessage('bot', replyHtml);
+            } catch (error) {
+                // 若環境無 API 金鑰或網路離線，無縫切換至內建政風室專業法規規則庫回應
+                document.getElementById(loadingId)?.remove();
+                const fallbackHtml = generateLocalEthicsReply(userQuery);
+                appendMessage('bot', fallbackHtml);
+            } finally {
+                sendBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        // 本地端規則引擎回應生成（保證 100% 可用且符合標準局規定）
+        function generateLocalEthicsReply(query) {
+            let matchedRule = null;
+            for (const rule of localKnowledgeRules) {
+                if (rule.keywords.some(kw => query.includes(kw))) {
+                    matchedRule = rule;
+                    break;
+                }
+            }
+
+            if (matchedRule) {
+                return `
+                    <div class="font-bold text-indigo-900 text-base mb-1.5 flex items-center gap-2">
+                        <img src="BSMI放大鏡陽光娃01去背Gemini_Generated_Image.png" alt="BSMI放大鏡陽光娃" class="w-6 h-6 object-contain shrink-0"> 政風室廉政倫理綜合評估建議
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md inline-block mb-2.5">
+                        適用法規：${matchedRule.law}
+                    </div>
+                    <div class="space-y-1.5 text-slate-700 leading-relaxed">
+                        ${matchedRule.analysis}
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="font-bold text-indigo-900 text-base mb-1.5">
+                        <i class="fa-solid fa-shield-halved text-indigo-600 mr-1"></i> 政風室廉政倫理綜合評估建議
+                    </div>
+                    <p class="mb-2">感謝您的提問！針對您所描述的情境，建議依循《公務員廉政倫理規範》、《經濟部所屬員工廉政倫理規範》及《破解圖利陷阱》三大核心原則判斷：</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700 mb-2">
+                        <li><strong>檢視利害關係</strong>：對方是否正受本局或所屬分局檢驗、檢定、驗證、採購履約或監督管理？若是，即屬「與職務有利害關係者」，原則應拒絕任何餽贈、邀宴或請託。</li>
+                        <li><strong>掌握黃金額度與程序</strong>：有利害關係者偶發餽贈上限為 <strong>500元</strong>（多數人總額1,000元）；無利害關係之正常社交禮俗上限為 <strong>3,000元</strong>（年累計1萬元）；演講鐘點費上限每小時 <strong>5,000元</strong>。</li>
+                        <li><strong>落實 3 日內登錄與依法行政</strong>：遇有退還財物、無法退還或請託關說情事，請於 <strong>3日內</strong> 填寫《員工廉政倫理規範簽報知會（登錄）表》陳報主管並知會政風機構；執行職務謹守「法令許可內便民、絕不違背法令圖利」原則。</li>
+                    </ul>
+                `;
+            }
+        }
+
+        // 呼叫 Gemini API（遵循系統規範之非串流 generateContent 與指數退避）
+        async function queryGeminiEthicsAdvisor(userQuery) {
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `你現在是「經濟部標準檢驗局（簡稱標準局）政風室」的廉政AI助理。回覆開頭請固定以「親愛的同仁您好，我是標準局政風室的廉政AI助理。」問候（切勿自稱廉政專員）。
+請務必依據《公務員廉政倫理規範》及問答輯、《經濟部所屬員工廉政倫理規範》合併登錄表及〈民俗節慶政商聯誼互動補充要求〉、《法務部廉政署破解圖利陷阱》等法規與教材，以專業、溫暖、鼓勵同仁「誠信安心、勇於任事、依法行政」的立場回答本局及所屬分局同仁提問。
+請嚴格遵守以下精確法規標準：
+1. 與職務有利害關係者餽贈財物：原則拒絕；偶發且無影響特定權利義務之虞時，市價500元以下（對機關內多數人餽贈總額1,000元以下）始得受贈；以配偶、直系血親、同財共居家屬名義收受者，推定為員工之受贈財物。
+2. 正常社交禮俗標準：市價不超過3,000元，同一年度同一來源以1萬元為限。
+3. 無法退還受贈財物或遇請託關說：應於「3日內」填具《員工廉政倫理規範簽報知會（登錄）表》簽報首長或其授權者並知會政風機構。
+4. 民俗節慶政商聯誼：有利害關係者邀宴原則不得參加（例外為公務禮儀確有必要或民俗節慶公開舉辦且邀請一般人參加，且須事前簽報核准並知會政風機構）；活動中遇有「摸彩」或「抽獎」原則不宜參加（抽中宜委婉拒領或現場捐回）；活動後不得參加續攤飲宴娛樂。
+5. 演講、座談、研習及評審鐘點費：參與私部門活動支領鐘點費每小時不得逾5,000元；稿費每千字不得超過2,000元（出席費、主持人費等不同名目亦比照辦理）；有利害關係者邀請應先簽報核准及知會政風機構登錄。
+6. 圖利與便民：圖利罪需「公務人員、明知故意、違反法令、獲得好處」四要件（不處罰過失犯），在法律範圍內給予民眾方便為便民；遇長官違法指示可依公務人員保障法第17條負報告義務並請求書面下達。
+請直接以乾淨的 HTML 片段（可使用 <strong>、<br>、<ul>、<li>）回覆，結構包含：【情境定性與適用法規】、【政風室具體建議與處置 SOP】、【溫馨提醒】，語氣親切專業，無需使用 markdown 程式碼區塊標記。`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("Empty response");
+                    return text.replace(/```html|```/g, '').trim();
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        function resetChat() {
+            chatMessagesEl.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-scale-balanced text-sm"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-2xl text-sm text-slate-700 leading-relaxed">
+                        <p class="font-bold text-slate-900 mb-1">對話已重置！請問有什麼廉政倫理問題需要協助？</p>
+                        <p>請輸入您遇到的業務情境（如廠商送禮、民俗節慶尾牙摸彩、請託關說、外部演講、圖利與便民區辨等），政風室將為您提供即時法規指引。</p>
+                        <p class="mt-2 text-xs text-amber-800 bg-amber-50/80 px-2.5 py-1.5 rounded-lg border border-amber-200/80">
+                            ⚠️ 提示警語：AI 生成可能會有誤會，個案請詢洽各政風單位，謝謝！
+                        </p>
+                    </div>
+                </div>
+            `;
+            showToast('對話紀錄已清除');
+        }
+    </script>
+</body>
+</html>
